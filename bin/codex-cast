@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+if ! command -v am >/dev/null 2>&1; then
+  printf '%s\n' 'Perintah ini harus dijalankan langsung di Termux Android.' >&2
+  exit 1
+fi
+
+exec am start -a android.settings.CAST_SETTINGS
