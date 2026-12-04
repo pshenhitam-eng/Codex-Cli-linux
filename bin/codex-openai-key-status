@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+exec proot-distro login ubuntu -- /bin/bash -lc '
+  config_file="$HOME/.config/codex/openai.env"
+  if [ -s "$config_file" ]; then
+    printf "OpenAI API key tersimpan lokal. Permission: "
+    stat -c "%a" "$config_file"
+  else
+    printf "%s\\n" "OpenAI API key belum disimpan."
+  fi
+'
