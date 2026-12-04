@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  printf 'Penggunaan: codex-termux-api battery|wifi|speak|toast|vibrate [teks/durasi]\n' >&2
+  exit 2
+}
+
+[ "$#" -ge 1 ] || usage
+action="$1"
+shift
+
+case "$action" in
+  battery) exec termux-battery-status "$@" ;;
+  wifi) exec termux-wifi-connectioninfo "$@" ;;
+  speak)
+    if [ "$#" -gt 0 ]; then exec termux-tts-speak "$*"; fi
+    exec termux-tts-speak
+    ;;
+  toast) [ "$#" -gt 0 ] || usage; exec termux-toast "$*" ;;
+  vibrate)
+    duration="${1:-500}"
+    exec termux-vibrate -d "$duration"
+    ;;
+  *) usage ;;
+esac
