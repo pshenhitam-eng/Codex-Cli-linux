@@ -59,6 +59,9 @@ sudah aktif di Ubuntu sebelum menjalankan script.
 Termux:X11 bersifat opsional untuk aplikasi grafis. Gemini CLI berjalan di
 terminal dan memakai `GEMINI_API_KEY` dari lingkungan Ubuntu.
 
+Di Termux, gunakan `bin/codex-listen` untuk transkripsi suara. Jalankan tanpa
+argumen untuk menampilkan hasil, atau gunakan `-o FILE` untuk menyimpan hasil.
+
 ## Komponen
 
 - `copilot-CLI-agenty` menyediakan UI lokal dan ACP bridge.
