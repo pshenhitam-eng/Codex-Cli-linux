@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+pid_file="${TMPDIR:-/data/data/com.termux/files/usr/tmp}/codex-x11.pid"
+action="${1:-start}"
+
+case "$action" in
+  start)
+    if [ -r "$pid_file" ] && kill -0 "$(cat "$pid_file")" 2>/dev/null; then
+      printf 'Termux:X11 server sudah berjalan (PID %s), DISPLAY=:0\n' "$(cat "$pid_file")"
+      exit 0
+    fi
+    termux-x11 :0 >/dev/null 2>&1 &
+    printf '%s\n' "$!" > "$pid_file"
+    printf 'Termux:X11 server dimulai. Buka aplikasi Termux:X11 di Android.\n'
+    printf 'Gunakan DISPLAY=:0 untuk aplikasi grafis.\n'
+    ;;
+  status)
+    if [ -r "$pid_file" ] && kill -0 "$(cat "$pid_file")" 2>/dev/null; then
+      printf 'Termux:X11 aktif (PID %s), DISPLAY=:0\n' "$(cat "$pid_file")"
+    else
+      printf '%s\n' 'Termux:X11 tidak aktif.'
+      exit 1
+    fi
+    ;;
+  stop)
+    if [ -r "$pid_file" ] && kill -0 "$(cat "$pid_file")" 2>/dev/null; then
+      kill "$(cat "$pid_file")"
+      rm -f "$pid_file"
+      printf '%s\n' 'Termux:X11 dihentikan.'
+    else
+      printf '%s\n' 'Termux:X11 tidak aktif.'
+    fi
+    ;;
+  *)
+    printf 'Penggunaan: codex-x11 [start|status|stop]\n' >&2
+    exit 2
+    ;;
+esac
