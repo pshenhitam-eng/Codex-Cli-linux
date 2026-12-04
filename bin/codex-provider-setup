@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+exec proot-distro login ubuntu -- /bin/bash -s <<'UBUNTU_SCRIPT'
+set -eu
+
+config_dir="$HOME/.config/codex"
+config_file="$config_dir/providers.env"
+mkdir -p "$config_dir"
+umask 077
+
+printf '%s\n' 'Masukkan API key provider yang ingin digunakan.'
+printf '%s\n' 'Kosongkan jika tidak ingin mengatur provider tersebut.'
+
+read_key() {
+  variable="$1"
+  label="$2"
+  printf '%s: ' "$label"
+  IFS= read -r -s value
+  printf '\n'
+  printf '%s=%s\n' "$variable" "$value"
+}
+
+{
+  read_key GEMINI_API_KEY 'Gemini API key'
+  read_key OPENAI_API_KEY 'OpenAI API key'
+  read_key GROQ_API_KEY 'Groq API key'
+  read_key OPENROUTER_API_KEY 'OpenRouter API key'
+  read_key MISTRAL_API_KEY 'Mistral API key'
+} > "$config_file"
+
+chmod 600 "$config_file"
+printf 'Provider tersimpan di %s\n' "$config_file"
+printf 'Muat dengan: set -a; . "%s"; set +a\n' "$config_file"
+UBUNTU_SCRIPT

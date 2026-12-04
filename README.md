@@ -26,6 +26,15 @@ Untuk menjalankan Gemini CLI dari Codex:
 ./bin/codex-gemini
 ```
 
+Untuk mengatur API key provider secara lokal:
+
+```sh
+./bin/codex-provider-setup
+```
+
+Key disimpan di `~/.config/codex/providers.env` dalam Ubuntu dengan permission
+`600` dan tidak pernah dimasukkan ke Git.
+
 Termux:X11 bersifat opsional untuk aplikasi grafis. Gemini CLI berjalan di
 terminal dan memakai `GEMINI_API_KEY` dari lingkungan Ubuntu.
 
