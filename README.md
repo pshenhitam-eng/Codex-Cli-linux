@@ -35,6 +35,15 @@ Untuk mengatur API key provider secara lokal:
 Key disimpan di `~/.config/codex/providers.env` dalam Ubuntu dengan permission
 `600` dan tidak pernah dimasukkan ke Git.
 
+Untuk membuat backup Codex tersaring dan mengunggahnya ke MEGA:
+
+```sh
+./bin/codex-backup-mega
+```
+
+Script mengecualikan kredensial, lock, log, dan database sesi. Login MEGA harus
+sudah aktif di Ubuntu sebelum menjalankan script.
+
 Termux:X11 bersifat opsional untuk aplikasi grafis. Gemini CLI berjalan di
 terminal dan memakai `GEMINI_API_KEY` dari lingkungan Ubuntu.
 
