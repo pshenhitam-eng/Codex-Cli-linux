@@ -41,6 +41,12 @@ Untuk membuat backup Codex tersaring dan mengunggahnya ke MEGA:
 ./bin/codex-backup-mega
 ```
 
+Login MEGA dengan prompt aman:
+
+```sh
+./bin/codex-mega-login
+```
+
 Script mengecualikan kredensial, lock, log, dan database sesi. Login MEGA harus
 sudah aktif di Ubuntu sebelum menjalankan script.
 

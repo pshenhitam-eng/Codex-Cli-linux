@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+exec proot-distro login ubuntu -- /bin/bash -s <<'UBUNTU_SCRIPT'
+set -eu
+
+printf '%s' 'Email MEGA: '
+IFS= read -r mega_email
+printf '%s' 'Kata sandi MEGA: '
+IFS= read -r -s mega_password
+echo
+
+if [ -z "$mega_email" ] || [ -z "$mega_password" ]; then
+  printf '%s\n' 'Email dan kata sandi wajib diisi.' >&2
+  exit 1
+fi
+
+mega-login "$mega_email" "$mega_password"
+unset mega_email mega_password
+UBUNTU_SCRIPT
