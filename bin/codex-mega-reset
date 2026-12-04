@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+reset_url='https://mega.nz/login'
+if command -v termux-open-url >/dev/null 2>&1; then
+  termux-open-url "$reset_url"
+else
+  printf 'Buka %s lalu pilih Forgot password.\n' "$reset_url"
+fi
