@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+signup_url='https://accounts.google.com/signup'
+if command -v termux-open-url >/dev/null 2>&1; then
+  termux-open-url "$signup_url"
+else
+  printf 'Buka %s di browser untuk membuat akun Google.\n' "$signup_url"
+fi
