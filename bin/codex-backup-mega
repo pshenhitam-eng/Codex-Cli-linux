@@ -4,6 +4,7 @@ set -eu
 codex_dir="${CODEX_HOME:-$HOME/.codex}"
 backup_name="codex-backup-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
 archive_path="/tmp/$backup_name"
+archive_path="$HOME/$backup_name"
 remote_dir="${MEGA_CODEX_DIR:-/Root/Codex-backups}"
 
 if [ ! -d "$codex_dir" ]; then
@@ -25,6 +26,6 @@ tar -czf "$archive_path" \
   -C "$(dirname "$codex_dir")" "$(basename "$codex_dir")"
 
 proot-distro login ubuntu -- mega-mkdir "$remote_dir" >/dev/null 2>&1 || true
-proot-distro login ubuntu -- mega-put "$archive_path" "$remote_dir/"
+proot-distro login ubuntu -- mega-put "/root/$backup_name" "$remote_dir/"
 rm -f "$archive_path"
 printf 'Backup tersaring berhasil diunggah ke MEGA: %s/%s\n' "$remote_dir" "$backup_name"
