@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -eq 0 ]; then
+  exec termux-speech-to-text
+fi
+
+if [ "$#" -eq 2 ] && [ "$1" = "-o" ]; then
+  termux-speech-to-text > "$2"
+  cat "$2"
+  exit 0
+fi
+
+printf 'Penggunaan: codex-listen [-o FILE]\n' >&2
+exit 2
