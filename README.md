@@ -20,11 +20,21 @@ Untuk menjalankan shell Ubuntu:
 proot-distro login ubuntu
 ```
 
+Untuk menjalankan Gemini CLI dari Codex:
+
+```sh
+./bin/codex-gemini
+```
+
+Termux:X11 bersifat opsional untuk aplikasi grafis. Gemini CLI berjalan di
+terminal dan memakai `GEMINI_API_KEY` dari lingkungan Ubuntu.
+
 ## Komponen
 
 - `copilot-CLI-agenty` menyediakan UI lokal dan ACP bridge.
 - `otodobot` dicatat sebagai komponen sumber terpisah; repositorinya saat ini
   hanya berisi README dan lisensi.
+- Gemini CLI dijalankan dari Ubuntu melalui launcher Codex.
 
 ## Lisensi
 
