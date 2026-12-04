@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+action="${1:-}"
+case "$action" in
+  start)
+    output="${2:-$HOME/recording.m4a}"
+    termux-microphone-record -f "$output" -e aac -d
+    printf 'Rekaman dimulai: %s\n' "$output"
+    ;;
+  stop)
+    termux-microphone-record -q
+    printf '%s\n' 'Rekaman dihentikan.'
+    ;;
+  status)
+    termux-microphone-record -i
+    ;;
+  *)
+    printf 'Penggunaan: codex-mic start [FILE] | stop | status\n' >&2
+    exit 2
+    ;;
+esac
