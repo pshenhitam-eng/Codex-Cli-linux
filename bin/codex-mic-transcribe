@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -gt 1 ]; then
+  printf 'Penggunaan: codex-mic-transcribe [FILE]\n' >&2
+  exit 2
+fi
+
+if [ "$#" -eq 1 ]; then
+  termux-speech-to-text > "$1"
+  cat "$1"
+else
+  exec termux-speech-to-text
+fi
