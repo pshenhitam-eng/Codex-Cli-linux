@@ -47,6 +47,12 @@ Login MEGA dengan prompt aman:
 ./bin/codex-mega-login
 ```
 
+Untuk menyimpan OpenAI API key secara lokal:
+
+```sh
+./bin/codex-openai-key
+```
+
 Script mengecualikan kredensial, lock, log, dan database sesi. Login MEGA harus
 sudah aktif di Ubuntu sebelum menjalankan script.
 

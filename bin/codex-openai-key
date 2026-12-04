@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+exec proot-distro login ubuntu -- /bin/bash -lc '
+  set -eu
+  config_dir="$HOME/.config/codex"
+  config_file="$config_dir/openai.env"
+  mkdir -p "$config_dir"
+  chmod 700 "$config_dir"
+  printf "%s" "OpenAI API key: "
+  IFS= read -r -s openai_key
+  echo
+  if [ -z "$openai_key" ]; then
+    printf "%s\n" "API key wajib diisi." >&2
+    exit 1
+  fi
+  umask 077
+  printf "export OPENAI_API_KEY=%s\n" "$(printf "%s" "$openai_key" | sed "s/'/'\\''/g; s/^/'/; s/$/'/")" > "$config_file"
+  chmod 600 "$config_file"
+  unset openai_key
+  printf "API key tersimpan lokal di %s\n" "$config_file"
+  printf "Muat dengan: . %s\n" "$config_file"
+'
